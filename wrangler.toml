@@ -1,0 +1,19 @@
+# Cloudflare Worker Configuration
+# 
+# IMPORTANT: Before deploying, you must:
+# 1. Create a D1 database: npx wrangler d1 create smart_pomodoro
+# 2. Replace "REPLACE_WITH_D1_ID" below with the actual database_id from step 1
+# 3. Apply schema: npx wrangler d1 execute smart_pomodoro --file=./schema.sql --remote
+#
+# NOTE: This Worker should be deployed separately from Pages, not as part of the Pages build process.
+
+name = "pomotimer"
+main = "src/worker.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smart_pomodoro"
+database_id = "REPLACE_WITH_D1_ID"  # ⚠️ Replace with your actual D1 database_id before deploying
+# NOTE: database_id cannot be set via environment variables - it must be a literal value in this file
+
